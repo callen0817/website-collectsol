@@ -31,9 +31,13 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     image: './lookbook/look-01.jpg',
     hotspots: [
       { productId: 'topographic-jacquard-hoodie', x: 21, y: 47, align: 'right' },
+      { productId: 'ribbon-tab-denim', x: 21, y: 64, align: 'right' },
       { productId: 'portrait-boxy-tee-obsidian', x: 47, y: 49, align: 'right' },
       { productId: 'monochrome-cowhide-pant', x: 47, y: 74, align: 'right' },
-      { productId: 'dalmatian-overcoat', x: 67, y: 63, align: 'left' },
+      { productId: 'dalmatian-overcoat', x: 63, y: 66, align: 'left' },
+      { productId: 'portrait-boxy-tee-chalk', x: 69, y: 62, align: 'left' },
+      { productId: 'ribbon-tab-denim', x: 72, y: 72, align: 'left' },
+      { productId: 'archival-group-tee-obsidian', x: 83, y: 47, align: 'left' },
     ],
   },
   {
@@ -58,9 +62,10 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     season: 'COLLECTION 04 / UNIFORM',
     location: '64.2546° N, 14.9672° W — STOKKSNES',
     statement:
-      'Monochrome uniforms dispersed across black volcanic dunes. Heavyweight embossed fleece, ribbon-tie architectural shorts, and balaclava pairings.',
+      'Monochrome uniforms dispersed across black volcanic dunes. Heavyweight embossed fleece, ribbon-tie architectural shorts in chalk and obsidian, and balaclava pairings.',
     image: './lookbook/look-03.jpg',
     hotspots: [
+      { productId: 'ribbon-short-obsidian', x: 19, y: 68, align: 'right' },
       { productId: 'relief-logo-hoodie-chalk', x: 27, y: 50, align: 'right' },
       { productId: 'relief-logo-hoodie-chalk', x: 34, y: 76, align: 'right' },
       { productId: 'balaclava-bucket-set', x: 83, y: 57, align: 'left' },
@@ -74,13 +79,19 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     season: 'COLLECTION 04 / OBJECTS',
     location: '63.4186° N, 19.0060° W — TIDE LINE',
     statement:
-      'A freestanding glass monolith reflects the ocean tide beneath the illuminated SŌL wordmark—flanked by monochrome track silhouettes and numbered archival sculptures.',
+      'A freestanding glass monolith reflects the ocean tide beneath the illuminated SŌL wordmark—flanked by monochrome jerseys, bucket hats, ribbed balaclavas, and both numbered archive plush sculptures.',
     image: './lookbook/look-04.jpg',
     hotspots: [
-      { productId: 'balaclava-bucket-set', x: 16, y: 45, align: 'right' },
-      { productId: 'sol-embroidered-sweatpant', x: 14, y: 72, align: 'right' },
+      { productId: 'utility-bucket-hat-chalk', x: 15, y: 42, align: 'right' },
+      { productId: 'ribbed-balaclava-obsidian', x: 15, y: 48, align: 'right' },
+      { productId: 'heavyweight-longsleeve-obsidian', x: 14, y: 58, align: 'right' },
+      { productId: 'sol-embroidered-sweatpant', x: 14, y: 73, align: 'right' },
+      { productId: 'ribbed-archive-bear-chalk', x: 28, y: 88, align: 'right' },
       { productId: 'relief-logo-hoodie-chalk', x: 47, y: 67, align: 'right' },
       { productId: 'striped-archive-bear', x: 63, y: 88, align: 'left' },
+      { productId: 'utility-bucket-hat-obsidian', x: 80, y: 41, align: 'left' },
+      { productId: 'ribbed-balaclava-chalk', x: 80, y: 47, align: 'left' },
+      { productId: 'heavyweight-longsleeve-chalk', x: 81, y: 58, align: 'left' },
     ],
   },
   {
@@ -90,7 +101,7 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
     season: 'COLLECTION 04 / RESORT & SWIM',
     location: 'WINTER THERMAL POOL — MONOCHROME RESORT',
     statement:
-      'Steaming dark mosaic water meets snow-dusted pines. Stacked SŌL tanks, sculpted monochrome swimwear, wide-brim raffia headwear, and thermal alpine accessories—click any marker to inspect and buy.',
+      'Steaming dark mosaic water meets snow-dusted pines. Stacked SŌL tanks, sculpted monochrome swimwear, chalk and polka-dot swim trunks, wide-brim raffia headwear, and thermal alpine accessories.',
     image: './lookbook/look-05.jpg',
     hotspots: [
       { productId: 'stacked-logo-tank-chalk', x: 23, y: 38, align: 'right' },
@@ -98,6 +109,8 @@ export const LOOKBOOK_PLATES: LookbookPlate[] = [
       { productId: 'minimalist-one-piece-obsidian', x: 19, y: 61, align: 'right' },
       { productId: 'thermal-pom-beanie-obsidian', x: 38, y: 33, align: 'right' },
       { productId: 'architectural-swim-short-obsidian', x: 38, y: 45, align: 'right' },
+      { productId: 'architectural-swim-short-chalk', x: 89, y: 46, align: 'left' },
+      { productId: 'polka-dot-swim-short', x: 75, y: 71, align: 'left' },
       { productId: 'stacked-logo-tank-obsidian', x: 84, y: 70, align: 'left' },
     ],
   },
