@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sōl — IN THE ABSENCE OF | Lookbook 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/lookbook.css" />
+</head>
+<body>
+  <div id="lookbook-config" data-manifest="data/lookbook-manifest.json" data-asset-base=""></div>
+
+  <header class="reader-header no-print">
+    <div class="brand-lockup">
+      <a class="brand-mark" href="#top" onclick="return false;">sōl</a>
+      <span class="brand-sub">IN THE ABSENCE OF · LOOKBOOK 01</span>
+    </div>
+
+    <div class="reader-controls">
+      <button class="ctrl-btn active" data-mode="single" title="Single Page View">Single</button>
+      <button class="ctrl-btn" data-mode="spread" title="Two-Page Book Spread">Spread</button>
+      <button class="ctrl-btn" data-mode="scroll" title="Continuous Vertical Scroll">Scroll</button>
+      <button class="ctrl-btn" data-mode="grid" title="All 37 Pages Overview">Index</button>
+      <span class="ctrl-divider"></span>
+      <button class="ctrl-btn" id="btn-brief" title="Toggle Phase 2 Render & Sculpture Brief">Render Spec</button>
+      <button class="ctrl-btn" id="btn-print" title="Print or Save as 16:9 PDF">Print / PDF</button>
+    </div>
+  </header>
+
+  <main id="reader-stage" class="reader-stage no-print" aria-live="polite"></main>
+
+  <aside id="phase2-drawer" class="phase2-drawer no-print" aria-label="Phase 2 Production Brief"></aside>
+
+  <footer class="reader-footer no-print">
+    <div class="nav-arrows">
+      <button class="ctrl-btn" id="btn-prev" aria-label="Previous page">← Prev</button>
+      <button class="ctrl-btn" id="btn-next" aria-label="Next page">Next →</button>
+    </div>
+
+    <div id="nav-status" class="nav-status">01 / 37 — FRONT</div>
+
+    <nav class="chapter-pills" aria-label="Chapter Jump">
+      <button class="chapter-pill active" data-jump="1">Cover</button>
+      <button class="chapter-pill" data-jump="6">s</button>
+      <button class="chapter-pill" data-jump="19">ō</button>
+      <button class="chapter-pill" data-jump="32">l</button>
+      <button class="chapter-pill" data-jump="37">Back</button>
+    </nav>
+  </footer>
+
+  <!-- Hidden on screen; renders all 37 crisp 16:9 pages when printing / saving PDF -->
+  <section id="print-book" class="print-book" style="display: none;"></section>
+
+  <script src="js/lookbook.js"></script>
+</body>
+</html>
