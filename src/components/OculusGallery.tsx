@@ -108,13 +108,17 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
     const textureLoader = new THREE.TextureLoader();
     textureLoader.setCrossOrigin('');
 
-    // 1. Photorealistic Golden-Hour Black Sand Desert 360° Panorama + Equirectangular PBR Environment
+    // 1. Seamless 4K 360° Golden-Hour Black Sand Desert Panorama + Equirectangular PBR Environment
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
 
-    const envTex = textureLoader.load('./gallery/golden-desert-env.jpg', (tex) => {
+    const envTex = textureLoader.load('./gallery/golden-desert-360.jpg', (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
       tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       const envRT = pmrem.fromEquirectangular(tex);
       scene.environment = envRT.texture;
       scene.background = tex;
@@ -137,6 +141,38 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
     const rimLight = new THREE.DirectionalLight('#ffe4ba', 0.85);
     rimLight.position.set(-24, 18, -28);
     scene.add(rimLight);
+
+    // Subtle 3D Volcanic Black Sand Dunes right outside the Oculus glass for parallax
+    const desertGeo = new THREE.PlaneGeometry(300, 300, 64, 64);
+    desertGeo.rotateX(-Math.PI / 2);
+    const dPos = desertGeo.attributes.position;
+    for (let i = 0; i < dPos.count; i++) {
+      const x = dPos.getX(i);
+      const z = dPos.getZ(i);
+      const outX = Math.max(0, Math.abs(x) - 18);
+      const outZ = Math.max(0, Math.abs(z) - 43);
+      const edge = Math.max(outX, outZ);
+      if (edge > 0) {
+        const dune =
+          Math.sin(x * 0.05 + z * 0.03) * 3.2 +
+          Math.cos(z * 0.045 - x * 0.025) * 2.2;
+        const ramp = Math.min(1, edge / 20);
+        dPos.setY(i, -0.45 + ramp * (1.8 + dune));
+      } else {
+        dPos.setY(i, -0.45);
+      }
+    }
+    desertGeo.computeVertexNormals();
+    const exteriorDunes = new THREE.Mesh(
+      desertGeo,
+      new THREE.MeshStandardMaterial({
+        color: '#25211e',
+        roughness: 0.82,
+        metalness: 0.08,
+      })
+    );
+    exteriorDunes.receiveShadow = true;
+    scene.add(exteriorDunes);
 
     // 2. Photorealistic Italian Carrara Marble Texture (Floor, Plinths & Bearbrick)
     const marbleFloorTex = textureLoader.load('./gallery/carrara-marble.jpg');

@@ -24,8 +24,9 @@ const GRID_H = 300;
 
 /**
  * SŌL Image-to-Squiggle Scanline Engine (inspired by sol_squiggle.py)
- * Detects foreground silhouette (supports transparent PNGs and solid backgrounds)
- * and generates continuous steady-hand horizontal zig-zag strokes to carve into black sand.
+ * Uses bounded alpha detection + 4-neighbor BFS border flood-fill to strip
+ * transparent or solid backgrounds cleanly while preserving interior white details,
+ * then traces branch-aware continuous horizontal zig-zag strokes into black sand.
  */
 function extractSolSquiggleSegments(
   imgEl: HTMLImageElement,
@@ -38,106 +39,194 @@ function extractSolSquiggleSegments(
   const ctx = off.getContext('2d')!;
   ctx.clearRect(0, 0, GRID_W, GRID_H);
 
-  // Fit uploaded image cleanly inside 76% of the black sand tray
-  const pad = 0.78;
+  // Fit uploaded image cleanly inside 82% of the black sand tray
+  const pad = 0.82;
   const scale = Math.min((GRID_W * pad) / imgEl.naturalWidth, (GRID_H * pad) / imgEl.naturalHeight);
-  const drawW = imgEl.naturalWidth * scale;
-  const drawH = imgEl.naturalHeight * scale;
-  const offsetX = (GRID_W - drawW) / 2;
-  const offsetY = (GRID_H - drawH) / 2;
-  ctx.drawImage(imgEl, offsetX, offsetY, drawW, drawH);
+  const drawW = Math.max(8, Math.round(imgEl.naturalWidth * scale));
+  const drawH = Math.max(8, Math.round(imgEl.naturalHeight * scale));
+  const ix0 = Math.floor((GRID_W - drawW) / 2);
+  const iy0 = Math.floor((GRID_H - drawH) / 2);
+  const ix1 = Math.min(GRID_W - 1, ix0 + drawW - 1);
+  const iy1 = Math.min(GRID_H - 1, iy0 + drawH - 1);
 
+  ctx.drawImage(imgEl, ix0, iy0, drawW, drawH);
   const imgData = ctx.getImageData(0, 0, GRID_W, GRID_H).data;
 
-  // Detect whether image uses transparency or a solid background color
-  let transparentPixels = 0;
-  for (let i = 3; i < imgData.length; i += 4) {
-    if (imgData[i] < 128) transparentPixels++;
+  // 1. Check transparency STRICTLY INSIDE the drawn image bounding box (never canvas margins!)
+  let transparentInside = 0;
+  const totalInside = drawW * drawH;
+  for (let y = iy0; y <= iy1; y++) {
+    for (let x = ix0; x <= ix1; x++) {
+      if (imgData[(y * GRID_W + x) * 4 + 3] < 128) transparentInside++;
+    }
   }
-  const hasAlphaMask = transparentPixels > GRID_W * GRID_H * 0.15;
+  const hasRealAlpha = transparentInside > totalInside * 0.06;
 
-  // Sample background color from corners of the drawn image area
-  const samplePx = (x: number, y: number) => {
-    const cx = Math.max(0, Math.min(GRID_W - 1, Math.round(x)));
-    const cy = Math.max(0, Math.min(GRID_H - 1, Math.round(y)));
-    const idx = (cy * GRID_W + cx) * 4;
-    return [imgData[idx], imgData[idx + 1], imgData[idx + 2]];
+  // 2. Sample median/average border color around the 4 edges of the drawn image rectangle
+  let sumR = 0, sumG = 0, sumB = 0, borderCount = 0;
+  const sampleBorder = (x: number, y: number) => {
+    const idx = (y * GRID_W + x) * 4;
+    if (imgData[idx + 3] >= 128) {
+      sumR += imgData[idx];
+      sumG += imgData[idx + 1];
+      sumB += imgData[idx + 2];
+      borderCount++;
+    }
   };
-  const corners = [
-    samplePx(offsetX + 2, offsetY + 2),
-    samplePx(offsetX + drawW - 3, offsetY + 2),
-    samplePx(offsetX + 2, offsetY + drawH - 3),
-    samplePx(offsetX + drawW - 3, offsetY + drawH - 3),
-  ];
-  const bgR = corners.reduce((s, c) => s + c[0], 0) / 4;
-  const bgG = corners.reduce((s, c) => s + c[1], 0) / 4;
-  const bgB = corners.reduce((s, c) => s + c[2], 0) / 4;
+  for (let x = ix0; x <= ix1; x += 2) {
+    sampleBorder(x, iy0);
+    sampleBorder(x, iy1);
+  }
+  for (let y = iy0; y <= iy1; y += 2) {
+    sampleBorder(ix0, y);
+    sampleBorder(ix1, y);
+  }
+  const bgR = borderCount > 0 ? sumR / borderCount : 255;
+  const bgG = borderCount > 0 ? sumG / borderCount : 255;
+  const bgB = borderCount > 0 ? sumB / borderCount : 255;
+
+  // 3. Build background mask via BFS flood-fill from all 4 borders of the drawn image box.
+  //    This removes white/solid backgrounds OUTSIDE the character while keeping white fur/clothing INSIDE!
+  const isBg = new Uint8Array(GRID_W * GRID_H);
+  isBg.fill(1); // everything outside [ix0..ix1, iy0..iy1] is background
+
+  // Mark interior pixels tentatively as foreground (0) unless transparent
+  for (let y = iy0; y <= iy1; y++) {
+    for (let x = ix0; x <= ix1; x++) {
+      const idx = y * GRID_W + x;
+      const a = imgData[idx * 4 + 3];
+      isBg[idx] = a < 128 ? 1 : 0;
+    }
+  }
+
+  // Run border flood-fill to strip solid/near-solid background (always run for opaque images,
+  // and also strips residual white halos on transparent PNGs)
+  const colorTol = hasRealAlpha ? 22 : 44;
+  const queue = new Int32Array(GRID_W * GRID_H);
+  let qHead = 0;
+  let qTail = 0;
+
+  const trySeedBg = (x: number, y: number) => {
+    const idx = y * GRID_W + x;
+    if (isBg[idx] === 1) return;
+    const p = idx * 4;
+    const dist = Math.hypot(imgData[p] - bgR, imgData[p + 1] - bgG, imgData[p + 2] - bgB);
+    if (dist <= colorTol) {
+      isBg[idx] = 1;
+      queue[qTail++] = idx;
+    }
+  };
+
+  for (let x = ix0; x <= ix1; x++) {
+    trySeedBg(x, iy0);
+    trySeedBg(x, iy1);
+  }
+  for (let y = iy0; y <= iy1; y++) {
+    trySeedBg(ix0, y);
+    trySeedBg(ix1, y);
+  }
+
+  while (qHead < qTail) {
+    const curr = queue[qHead++];
+    const cx = curr % GRID_W;
+    const cy = (curr - cx) / GRID_W;
+    const neighbors = [
+      [cx - 1, cy],
+      [cx + 1, cy],
+      [cx, cy - 1],
+      [cx, cy + 1],
+    ];
+    for (const [nx, ny] of neighbors) {
+      if (nx < ix0 || nx > ix1 || ny < iy0 || ny > iy1) continue;
+      const nIdx = ny * GRID_W + nx;
+      if (isBg[nIdx] === 1) continue;
+      const p = nIdx * 4;
+      const dist = Math.hypot(imgData[p] - bgR, imgData[p + 1] - bgG, imgData[p + 2] - bgB);
+      if (dist <= colorTol) {
+        isBg[nIdx] = 1;
+        queue[qTail++] = nIdx;
+      }
+    }
+  }
 
   const isForeground = (x: number, y: number): boolean => {
-    const idx = (y * GRID_W + x) * 4;
-    const a = imgData[idx + 3];
-    if (a < 80) return false;
-
-    let fg = false;
-    if (hasAlphaMask) {
-      fg = a >= 128;
-    } else {
-      const dr = imgData[idx] - bgR;
-      const dg = imgData[idx + 1] - bgG;
-      const db = imgData[idx + 2] - bgB;
-      const dist = Math.sqrt(dr * dr + dg * dg + db * db);
-      fg = dist > 36;
-    }
-    return invertMask ? !fg && x >= offsetX && x <= offsetX + drawW && y >= offsetY && y <= offsetY + drawH : fg;
+    if (x < ix0 || x > ix1 || y < iy0 || y > iy1) return false;
+    const fg = isBg[y * GRID_W + x] === 0;
+    return invertMask ? !fg : fg;
   };
 
-  // Extract horizontal spans per scanline row
+  // 4. Extract horizontal scanline spans across the detected silhouette
   interface Span {
     y: number;
     x0: number;
     x1: number;
+    used?: boolean;
   }
   const rows: Span[][] = [];
-  for (let y = Math.floor(offsetY); y <= Math.ceil(offsetY + drawH); y += rowSpacing) {
+  for (let y = iy0; y <= iy1; y += rowSpacing) {
     if (y < 6 || y >= GRID_H - 6) continue;
     const spans: Span[] = [];
     let inSpan = false;
     let startX = 0;
-    for (let x = Math.floor(offsetX); x <= Math.ceil(offsetX + drawW); x++) {
+    for (let x = ix0; x <= ix1; x++) {
       const fg = x >= 6 && x < GRID_W - 6 && isForeground(x, y);
       if (fg && !inSpan) {
         inSpan = true;
         startX = x;
       } else if (!fg && inSpan) {
         inSpan = false;
-        if (x - startX >= 4) spans.push({ y, x0: startX, x1: x - 1 });
+        if (x - startX >= 3) spans.push({ y, x0: startX, x1: x - 1 });
       }
     }
-    if (inSpan && Math.ceil(offsetX + drawW) - startX >= 4) {
-      spans.push({ y, x0: startX, x1: Math.min(GRID_W - 7, Math.ceil(offsetX + drawW)) });
+    if (inSpan && ix1 - startX >= 3) {
+      spans.push({ y, x0: startX, x1: Math.min(GRID_W - 7, ix1) });
     }
     if (spans.length > 0) rows.push(spans);
   }
 
-  // Connect overlapping scanline spans into continuous SŌL zig-zag squiggle strokes
+  // 5. Branch-aware continuous squiggle traversal:
+  //    Walk each connected vertical branch (e.g. staff, torso, arm, tail) cleanly
+  //    without drawing stray jump lines across empty air!
   const segments: SquiggleSegment[] = [];
-  let prevEnd: { x: number; y: number } | null = null;
-  let dir = 1; // alternates left-to-right and right-to-left for continuous zig-zag
 
-  for (const spans of rows) {
-    const ordered = dir === 1 ? spans : [...spans].reverse();
-    for (const sp of ordered) {
-      const sx = dir === 1 ? sp.x0 : sp.x1;
-      const ex = dir === 1 ? sp.x1 : sp.x0;
+  for (let rStart = 0; rStart < rows.length; rStart++) {
+    for (const seedSpan of rows[rStart]) {
+      if (seedSpan.used) continue;
 
-      // Connect smoothly with a diagonal link if close to the previous span end
-      if (prevEnd && Math.hypot(sx - prevEnd.x, sp.y - prevEnd.y) < rowSpacing * 4.5) {
-        segments.push({ x0: prevEnd.x, y0: prevEnd.y, x1: sx, y1: sp.y });
+      let curr: Span | null = seedSpan;
+      let rowIdx = rStart;
+      let dir = 1;
+      let prevEnd: { x: number; y: number } | null = null;
+
+      while (curr) {
+        curr.used = true;
+        const sx = dir === 1 ? curr.x0 : curr.x1;
+        const ex = dir === 1 ? curr.x1 : curr.x0;
+
+        if (prevEnd) {
+          segments.push({ x0: prevEnd.x, y0: prevEnd.y, x1: sx, y1: curr.y });
+        }
+        segments.push({ x0: sx, y0: curr.y, x1: ex, y1: curr.y });
+        prevEnd = { x: ex, y: curr.y };
+
+        // Find best horizontally overlapping unused span on the next row
+        let nextSpan: Span | null = null;
+        if (rowIdx + 1 < rows.length) {
+          let bestOverlap = -1;
+          for (const cand of rows[rowIdx + 1]) {
+            if (cand.used) continue;
+            const overlap = Math.min(curr.x1, cand.x1) - Math.max(curr.x0, cand.x0);
+            if (overlap >= -4 && overlap > bestOverlap) {
+              bestOverlap = overlap;
+              nextSpan = cand;
+            }
+          }
+        }
+        curr = nextSpan;
+        rowIdx++;
+        dir *= -1;
       }
-      segments.push({ x0: sx, y0: sp.y, x1: ex, y1: sp.y });
-      prevEnd = { x: ex, y: sp.y };
     }
-    dir *= -1;
   }
 
   return segments;
@@ -160,7 +249,7 @@ export const ZenGardenCreator: React.FC = () => {
   const [tool, setTool] = useState<RakeTool>('rake3');
   const [stoneVariant, setStoneVariant] = useState<'marble' | 'basalt'>('marble');
   const [stoneCount, setStoneCount] = useState(2);
-  const [squiggleSpacing, setSquiggleSpacing] = useState(9);
+  const [squiggleSpacing, setSquiggleSpacing] = useState(7);
   const [invertUpload, setInvertUpload] = useState(false);
   const [carvingStatus, setCarvingStatus] = useState<string | null>(null);
   const [uploadedName, setUploadedName] = useState<string | null>(null);
