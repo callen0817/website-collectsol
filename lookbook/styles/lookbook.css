@@ -293,27 +293,60 @@ html, body {
   background: var(--white);
 }
 
-/* --- 4. EDITORIAL STORE PHOTOGRAPH --- */
-.page-editorial {
+/* --- 4. FULL-BLEED 50/50 EDITORIAL SPLIT (STORE IMAGES) --- */
+.page-editorial_split {
   background: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4.5% 8% 7.5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
 }
 
-.page-editorial .editorial-wrap {
+.page-editorial_split .split-half {
+  width: 100%;
   height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.page-editorial_split img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* --- 4B. PHASE 2 ARCHITECTURAL / 3D SCULPTURE RENDER PLATE --- */
+.page-render {
+  background: var(--white);
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
 }
 
-.page-editorial img {
-  max-height: 100%;
-  max-width: 100%;
-  object-fit: contain;
+.page-render img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
+}
+
+.page-render .page-caption {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  padding: 0.45% 1.4%;
+  bottom: 3.0%;
+}
+
+.page-render .page-ref,
+.page-render .page-folio {
+  color: rgba(17, 17, 17, 0.52);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.25% 0.7%;
 }
 
 /* --- 5. CHAPTER WORD WALL (S / Ō / L) --- */
@@ -368,9 +401,9 @@ html, body {
 .page-hero {
   background: var(--white);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 7% 14% 10%;
+  padding: 7% 14% 11%;
 }
 
 .page-hero img {
@@ -385,31 +418,31 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16% 24%;
+  padding: 18% 28%;
 }
 
 .page-mark img {
-  max-width: 56%;
-  max-height: 56%;
+  max-width: 34%;
+  max-height: 34%;
   object-fit: contain;
 }
 
-/* --- 8. DIPTYCH (2-UP) --- */
+/* --- 8. DIPTYCH (2-UP, BOTTOM-JUSTIFIED) --- */
 .page-diptych {
   background: var(--white);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5%;
-  align-items: center;
+  align-items: end;
   justify-items: center;
-  padding: 8% 9% 11%;
+  padding: 8% 9% 11.5%;
 }
 
 .page-diptych .art-slot {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
 }
 
@@ -419,13 +452,13 @@ html, body {
   object-fit: contain;
 }
 
-/* --- 9. TRIPTYCH (3-UP) --- */
+/* --- 9. TRIPTYCH (3-UP, BOTTOM-JUSTIFIED) --- */
 .page-triptych {
   background: var(--white);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4%;
-  align-items: center;
+  align-items: end;
   justify-items: center;
   padding: 9% 6.5% 11.5%;
 }
@@ -434,7 +467,7 @@ html, body {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
 }
 
@@ -444,13 +477,13 @@ html, body {
   object-fit: contain;
 }
 
-/* --- 10. QUAD (4-UP) --- */
+/* --- 10. QUAD (4-UP, BOTTOM-JUSTIFIED) --- */
 .page-quad {
   background: var(--white);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 3.5%;
-  align-items: center;
+  align-items: end;
   justify-items: center;
   padding: 11% 6% 12%;
 }
@@ -459,7 +492,7 @@ html, body {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
 }
 
@@ -469,14 +502,14 @@ html, body {
   object-fit: contain;
 }
 
-/* --- 11. ARCHIVE CONTACT INDEX (12-UP) --- */
+/* --- 11. ARCHIVE CONTACT INDEX (12-UP, BOTTOM-JUSTIFIED PER ROW) --- */
 .page-archive {
   background: var(--white);
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 3.2% 2.8%;
-  align-items: center;
+  gap: 5.5% 3.5%;
+  align-items: end;
   justify-items: center;
   padding: 8.5% 7% 12%;
 }
@@ -485,13 +518,13 @@ html, body {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
 }
 
 .page-archive img {
-  max-width: 94%;
-  max-height: 94%;
+  max-width: 92%;
+  max-height: 92%;
   object-fit: contain;
 }
 

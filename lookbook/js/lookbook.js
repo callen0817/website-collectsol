@@ -48,30 +48,28 @@
         break;
       }
 
-      case "editorial": {
-        const wrap = document.createElement("div");
-        wrap.className = "editorial-wrap";
+      case "editorial_split": {
+        (pageData.images || []).forEach((src, i) => {
+          const half = document.createElement("div");
+          half.className = "split-half";
+          const img = document.createElement("img");
+          img.src = resolveAsset(src);
+          img.alt = pageData.title || "";
+          if (pageData.positions && pageData.positions[i]) {
+            img.style.objectPosition = pageData.positions[i];
+          }
+          half.appendChild(img);
+          frame.appendChild(half);
+        });
+        break;
+      }
+
+      case "render": {
         const img = document.createElement("img");
         img.src = resolveAsset(pageData.image);
-        img.alt = pageData.title;
-        wrap.appendChild(img);
-        frame.appendChild(wrap);
-        if (pageData.caption) {
-          const cap = document.createElement("div");
-          cap.className = "page-caption";
-          cap.textContent = pageData.caption;
-          frame.appendChild(cap);
-        }
-        if (pageData.ref) {
-          const ref = document.createElement("div");
-          ref.className = "page-ref";
-          ref.textContent = pageData.ref;
-          frame.appendChild(ref);
-        }
-        const folio = document.createElement("div");
-        folio.className = "page-folio";
-        folio.textContent = pad2(pageData.page);
-        frame.appendChild(folio);
+        img.alt = pageData.caption || pageData.ref || "";
+        frame.appendChild(img);
+        appendArtworkMeta(frame, pageData);
         break;
       }
 
