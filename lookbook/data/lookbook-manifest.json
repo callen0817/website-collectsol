@@ -1,8 +1,8 @@
 {
   "title": "sōl — IN THE ABSENCE OF",
   "edition": "LOOKBOOK 01 · PHASE 2",
-  "totalPages": 33,
-  "centerPage": 17,
+  "totalPages": 38,
+  "centerPage": 19,
   "aspectRatio": "16:9",
   "printDimensionsInches": {
     "width": 11,
@@ -76,13 +76,26 @@
     },
     {
       "page": 5,
+      "type": "chapter_verso",
+      "section": "S — REVERSE",
+      "letterKey": "s",
+      "title": "Chapter S (Translucent Reverse)",
+      "phase2": {
+        "medium": "Translucent Vellum Reverse",
+        "treatment": "Mirrored back side of die-cut s sheet"
+      }
+    },
+    {
+      "page": 6,
       "type": "render",
       "section": "S → Ō",
       "movement": "SILHOUETTE & SYMBOL",
       "caption": "form.",
       "ref": "SOL-001",
       "image": "assets/renders/p05_bearbrick_lobby.jpg",
-      "sourceImages": ["assets/art_crisp/Untitled 76.png"],
+      "sourceImages": [
+        "assets/art_crisp/Untitled 76.png"
+      ],
       "phase2": {
         "medium": "3D Sculpture — Indoor Lobby",
         "scale": "4.5 ft",
@@ -91,7 +104,7 @@
       }
     },
     {
-      "page": 6,
+      "page": 7,
       "type": "render",
       "section": "S → Ō",
       "movement": "SILHOUETTE & SYMBOL",
@@ -112,7 +125,7 @@
       }
     },
     {
-      "page": 7,
+      "page": 8,
       "type": "render",
       "section": "S → Ō",
       "movement": "SILHOUETTE & SYMBOL",
@@ -131,14 +144,16 @@
       }
     },
     {
-      "page": 8,
+      "page": 9,
       "type": "render",
       "section": "S → Ō",
       "movement": "SILHOUETTE & SYMBOL",
       "caption": "pulse.",
       "ref": "SOL-008",
       "image": "assets/renders/p08_pulse_plinth.jpg",
-      "sourceImages": ["assets/art_crisp/Untitled 55.png"],
+      "sourceImages": [
+        "assets/art_crisp/Untitled 55.png"
+      ],
       "phase2": {
         "medium": "3D Sculpture — Museum Plinth",
         "scale": "30 in",
@@ -147,14 +162,16 @@
       }
     },
     {
-      "page": 9,
+      "page": 10,
       "type": "render",
       "section": "S → Ō",
       "movement": "SOLITUDE & STANCE",
       "caption": "presence.",
       "ref": "SOL-009",
       "image": "assets/renders/p09_presence_outdoor.jpg",
-      "sourceImages": ["assets/art_crisp/Untitled 2.png"],
+      "sourceImages": [
+        "assets/art_crisp/Untitled 2.png"
+      ],
       "phase2": {
         "medium": "3D Sculpture — Outdoor Monument",
         "scale": "21 ft",
@@ -163,7 +180,7 @@
       }
     },
     {
-      "page": 10,
+      "page": 11,
       "type": "render",
       "section": "S → Ō",
       "movement": "SOLITUDE & STANCE",
@@ -182,7 +199,7 @@
       }
     },
     {
-      "page": 11,
+      "page": 12,
       "type": "render",
       "section": "S → Ō",
       "movement": "SOLITUDE & STANCE",
@@ -202,14 +219,16 @@
       }
     },
     {
-      "page": 12,
+      "page": 13,
       "type": "render",
       "section": "S → Ō",
       "movement": "SOLITUDE & STANCE",
       "caption": "weight.",
       "ref": "SOL-015",
       "image": "assets/renders/p12_weight_lobby.jpg",
-      "sourceImages": ["assets/art_crisp/Untitled 73.png"],
+      "sourceImages": [
+        "assets/art_crisp/Untitled 73.png"
+      ],
       "phase2": {
         "medium": "3D Sculpture — Indoor Lobby",
         "scale": "5.4 ft",
@@ -218,7 +237,7 @@
       }
     },
     {
-      "page": 13,
+      "page": 14,
       "type": "render",
       "section": "S → Ō",
       "movement": "SIGNAL & SIGNATURE",
@@ -237,7 +256,7 @@
       }
     },
     {
-      "page": 14,
+      "page": 15,
       "type": "render",
       "section": "S → Ō",
       "movement": "SIGNAL & SIGNATURE",
@@ -257,14 +276,16 @@
       }
     },
     {
-      "page": 15,
+      "page": 16,
       "type": "render",
       "section": "S → Ō",
       "movement": "SIGNAL & SIGNATURE",
       "caption": "poise.",
       "ref": "SOL-021",
       "image": "assets/renders/p15_poise_wall.jpg",
-      "sourceImages": ["assets/art_crisp/Untitled 67.png"],
+      "sourceImages": [
+        "assets/art_crisp/Untitled 67.png"
+      ],
       "phase2": {
         "medium": "Canvas on Blank White Wall",
         "scale": "38×54 in",
@@ -273,13 +294,15 @@
       }
     },
     {
-      "page": 16,
+      "page": 17,
       "type": "mark",
       "section": "S → Ō",
       "movement": "SIGNAL & SIGNATURE",
       "caption": "sōl.",
       "ref": "SOL-022",
-      "images": ["assets/art_crisp/Untitled 21.png"],
+      "images": [
+        "assets/art_crisp/Untitled 21.png"
+      ],
       "phase2": {
         "medium": "Center Interlude",
         "scale": "Minimal mark",
@@ -287,7 +310,19 @@
       }
     },
     {
-      "page": 17,
+      "page": 18,
+      "type": "editorial_full",
+      "section": "CENTER",
+      "title": "Black Sand & Slides",
+      "image": "assets/store/05_sand_slides.jpg",
+      "position": "center center",
+      "phase2": {
+        "medium": "Full-Bleed Editorial Plate",
+        "treatment": "Black sand sōl inscription & squiggle slides — opening the center ō spread"
+      }
+    },
+    {
+      "page": 19,
       "type": "chapter",
       "section": "Ō — CENTER",
       "letterKey": "o",
@@ -299,14 +334,40 @@
       }
     },
     {
-      "page": 18,
+      "page": 20,
+      "type": "chapter_verso",
+      "section": "Ō — CENTER REVERSE",
+      "letterKey": "o",
+      "title": "Chapter Ō (Translucent Reverse)",
+      "isCenter": true,
+      "phase2": {
+        "medium": "Translucent Vellum Reverse — Center",
+        "treatment": "Mirrored back side of die-cut ō sheet"
+      }
+    },
+    {
+      "page": 21,
+      "type": "editorial_full",
+      "section": "CENTER",
+      "title": "Winter Oasis",
+      "image": "assets/store/06_winter_oasis.jpg",
+      "position": "center 58%",
+      "phase2": {
+        "medium": "Full-Bleed Editorial Plate",
+        "treatment": "Winter pool oasis campaign — closing the center ō spread"
+      }
+    },
+    {
+      "page": 22,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
       "caption": "monolith.",
       "ref": "SOL-023",
       "image": "assets/renders/p18_monolith_outdoor.jpg",
-      "sourceImages": ["assets/art_crisp/Untitled.png"],
+      "sourceImages": [
+        "assets/art_crisp/Untitled.png"
+      ],
       "phase2": {
         "medium": "3D Sculpture — Outdoor Monument",
         "scale": "27 ft",
@@ -315,7 +376,7 @@
       }
     },
     {
-      "page": 19,
+      "page": 23,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
@@ -334,14 +395,16 @@
       }
     },
     {
-      "page": 20,
+      "page": 24,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
       "caption": "brotherhood.",
       "ref": "SOL-026",
       "image": "assets/renders/p20_brotherhood_gallery.jpg",
-      "sourceImages": ["assets/art_crisp/TMNT 001.png"],
+      "sourceImages": [
+        "assets/art_crisp/TMNT 001.png"
+      ],
       "phase2": {
         "medium": "White Gallery — Statement Canvas",
         "scale": "72×60 in",
@@ -350,7 +413,7 @@
       }
     },
     {
-      "page": 21,
+      "page": 25,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
@@ -370,14 +433,16 @@
       }
     },
     {
-      "page": 22,
+      "page": 26,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
       "caption": "memory.",
       "ref": "SOL-030",
       "image": "assets/renders/p22_memory_plinth.jpg",
-      "sourceImages": ["assets/art_crisp/bkaf_n04.png"],
+      "sourceImages": [
+        "assets/art_crisp/bkaf_n04.png"
+      ],
       "phase2": {
         "medium": "3D Sculpture — Museum Plinth",
         "scale": "30 in",
@@ -386,7 +451,7 @@
       }
     },
     {
-      "page": 23,
+      "page": 27,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
@@ -406,7 +471,7 @@
       }
     },
     {
-      "page": 24,
+      "page": 28,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
@@ -426,7 +491,7 @@
       }
     },
     {
-      "page": 25,
+      "page": 29,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
@@ -445,7 +510,7 @@
       }
     },
     {
-      "page": 26,
+      "page": 30,
       "type": "render",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
@@ -464,7 +529,7 @@
       }
     },
     {
-      "page": 27,
+      "page": 31,
       "type": "render",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
@@ -484,14 +549,16 @@
       }
     },
     {
-      "page": 28,
+      "page": 32,
       "type": "render",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
       "caption": "onward.",
       "ref": "SOL-044",
       "image": "assets/renders/p28_onward_lobby.jpg",
-      "sourceImages": ["assets/art_crisp/Untitled 75.png"],
+      "sourceImages": [
+        "assets/art_crisp/Untitled 75.png"
+      ],
       "phase2": {
         "medium": "3D Sculpture — Indoor Lobby",
         "scale": "6 ft",
@@ -500,7 +567,7 @@
       }
     },
     {
-      "page": 29,
+      "page": 33,
       "type": "archive",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
@@ -528,7 +595,7 @@
       }
     },
     {
-      "page": 30,
+      "page": 34,
       "type": "chapter",
       "section": "L",
       "letterKey": "l",
@@ -539,7 +606,18 @@
       }
     },
     {
-      "page": 31,
+      "page": 35,
+      "type": "chapter_verso",
+      "section": "L — REVERSE",
+      "letterKey": "l",
+      "title": "Chapter L (Translucent Reverse)",
+      "phase2": {
+        "medium": "Translucent Vellum Reverse",
+        "treatment": "Mirrored back side of die-cut l sheet"
+      }
+    },
+    {
+      "page": 36,
       "type": "editorial_split",
       "section": "BACK",
       "title": "Four Figures & Black Sand Angel",
@@ -557,7 +635,7 @@
       }
     },
     {
-      "page": 32,
+      "page": 37,
       "type": "endpaper",
       "section": "BACK",
       "title": "sōl Endpaper",
@@ -568,7 +646,7 @@
       }
     },
     {
-      "page": 33,
+      "page": 38,
       "type": "backcover",
       "section": "BACK",
       "title": "IN THE ABSENCE OF (Mirrored)",

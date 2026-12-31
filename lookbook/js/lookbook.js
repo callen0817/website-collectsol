@@ -64,6 +64,17 @@
         break;
       }
 
+      case "editorial_full": {
+        const img = document.createElement("img");
+        img.src = resolveAsset(pageData.image);
+        img.alt = pageData.title || "";
+        if (pageData.position) {
+          img.style.objectPosition = pageData.position;
+        }
+        frame.appendChild(img);
+        break;
+      }
+
       case "render": {
         const img = document.createElement("img");
         img.src = resolveAsset(pageData.image);
@@ -73,7 +84,8 @@
         break;
       }
 
-      case "chapter": {
+      case "chapter":
+      case "chapter_verso": {
         const wall = manifest.wordWalls[pageData.letterKey];
         const wordsEl = document.createElement("div");
         wordsEl.className = "chapter-words";
