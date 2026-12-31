@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Play,
@@ -32,72 +31,10 @@ const WAYPOINT_CAMERAS: Record<string, { pos: [number, number, number]; look: [n
   'wall-absence': { pos: [-6.5, 2.9, -10], look: [-13.2, 3.1, -10] },
 };
 
-/** Generate polished white Carrara marble floor texture */
-function createMarbleFloorTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
-  const ctx = canvas.getContext('2d')!;
-
-  ctx.fillStyle = '#f8f6f1';
-  ctx.fillRect(0, 0, 512, 512);
-
-  ctx.strokeStyle = 'rgba(176, 168, 156, 0.22)';
-  ctx.lineWidth = 1.5;
-  for (let i = 0; i < 14; i++) {
-    ctx.beginPath();
-    const startY = Math.random() * 512;
-    ctx.moveTo(0, startY);
-    ctx.bezierCurveTo(
-      170,
-      startY + (Math.random() - 0.5) * 90,
-      340,
-      startY + (Math.random() - 0.5) * 90,
-      512,
-      startY + (Math.random() - 0.5) * 60
-    );
-    ctx.stroke();
-  }
-
-  ctx.strokeStyle = 'rgba(195, 190, 182, 0.42)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(0.5, 0.5, 255, 255);
-  ctx.strokeRect(256.5, 0.5, 255, 255);
-  ctx.strokeRect(0.5, 256.5, 255, 255);
-  ctx.strokeRect(256.5, 256.5, 255, 255);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(12, 26);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-/** Generate warm golden-hour gradient sky dome texture */
-function createGoldenSkyTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 32;
-  canvas.height = 512;
-  const ctx = canvas.getContext('2d')!;
-  const grad = ctx.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0.0, '#f3c37a');
-  grad.addColorStop(0.32, '#f9d89c');
-  grad.addColorStop(0.52, '#ffe8b8');
-  grad.addColorStop(0.65, '#f2c179');
-  grad.addColorStop(1.0, '#2a241f');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 32, 512);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  // Default to true interactive Free Roam so visitors can immediately walk freely
   const [freeRoam, setFreeRoam] = useState(true);
   const [activeArtwork, setActiveArtwork] = useState<GalleryArtwork | null>(null);
   const [activeWaypointId, setActiveWaypointId] = useState<string>('atrium-overview');
@@ -141,21 +78,21 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
     }
   };
 
-  // True 360° Free-Roam Golden Hour Oculus Engine (with exact helical marble Bearbrick STL + real SŌL PNGs)
+  // Photorealistic 360° Free-Roam Golden Hour Oculus Pavilion
   useEffect(() => {
     if (!freeRoam) return;
     const container = mountRef.current;
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#f7d8a8');
-    scene.fog = new THREE.Fog('#f5cfa0', 55, 175);
+    scene.background = new THREE.Color('#efd3a6');
+    scene.fog = new THREE.FogExp2('#e8cfa8', 0.0045);
 
     const camera = new THREE.PerspectiveCamera(
       56,
       container.clientWidth / container.clientHeight,
       0.1,
-      260
+      320
     );
     camera.position.copy(navRef.current.targetPos);
 
@@ -165,92 +102,124 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
 
-    // Environment & Warm Golden-Hour Lighting
+    const textureLoader = new THREE.TextureLoader();
+    textureLoader.setCrossOrigin('');
+
+    // 1. Photorealistic Golden-Hour Black Sand Desert 360° Panorama + Equirectangular PBR Environment
     const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.compileEquirectangularShader();
 
-    // Luminous Golden-Hour Sky Dome
-    const skyDome = new THREE.Mesh(
-      new THREE.SphereGeometry(200, 32, 24),
-      new THREE.MeshBasicMaterial({ map: createGoldenSkyTexture(), side: THREE.BackSide })
-    );
-    scene.add(skyDome);
+    const envTex = textureLoader.load('./gallery/golden-desert-env.jpg', (tex) => {
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const envRT = pmrem.fromEquirectangular(tex);
+      scene.environment = envRT.texture;
+      scene.background = tex;
+    });
 
-    scene.add(new THREE.HemisphereLight('#fff2d6', '#8a7358', 1.55));
-    const sun = new THREE.DirectionalLight('#ffd28e', 2.1);
-    sun.position.set(34, 18, 12);
+    // Warm Golden-Hour Architectural Lighting
+    scene.add(new THREE.HemisphereLight('#fff4de', '#6d5b49', 1.45));
+    const sun = new THREE.DirectionalLight('#ffd596', 2.25);
+    sun.position.set(36, 22, 16);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    const d = 38;
+    const d = 40;
     sun.shadow.camera.left = -d;
     sun.shadow.camera.right = d;
     sun.shadow.camera.top = d;
     sun.shadow.camera.bottom = -d;
-    sun.shadow.bias = -0.0005;
+    sun.shadow.bias = -0.0004;
     scene.add(sun);
 
-    const fill = new THREE.DirectionalLight('#fff6e5', 0.55);
-    fill.position.set(-22, 16, -24);
-    scene.add(fill);
+    const rimLight = new THREE.DirectionalLight('#ffe4ba', 0.85);
+    rimLight.position.set(-24, 18, -28);
+    scene.add(rimLight);
 
-    // Materials
-    const whiteSteel = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.26, metalness: 0.1 });
-    const galleryWall = new THREE.MeshStandardMaterial({ color: '#fafaf8', roughness: 0.7 });
-    const marbleStone = new THREE.MeshStandardMaterial({ color: '#f4f1ea', roughness: 0.28, metalness: 0.06 });
-    const obsidian = new THREE.MeshStandardMaterial({ color: '#121212', roughness: 0.2, metalness: 0.58 });
-    const blackSandMat = new THREE.MeshStandardMaterial({ color: '#2b2826', roughness: 0.78, metalness: 0.12 });
+    // 2. Photorealistic Italian Carrara Marble Texture (Floor, Plinths & Bearbrick)
+    const marbleFloorTex = textureLoader.load('./gallery/carrara-marble.jpg');
+    marbleFloorTex.wrapS = THREE.RepeatWrapping;
+    marbleFloorTex.wrapT = THREE.RepeatWrapping;
+    marbleFloorTex.repeat.set(9, 20);
+    marbleFloorTex.colorSpace = THREE.SRGBColorSpace;
 
-    // 1. Exterior Golden-Hour Volcanic Black Sand Desert Dunes
-    const desertGeo = new THREE.PlaneGeometry(320, 320, 72, 72);
-    desertGeo.rotateX(-Math.PI / 2);
-    const posAttr = desertGeo.attributes.position;
-    for (let i = 0; i < posAttr.count; i++) {
-      const x = posAttr.getX(i);
-      const z = posAttr.getZ(i);
-      const outsideX = Math.max(0, Math.abs(x) - 18);
-      const outsideZ = Math.max(0, Math.abs(z) - 42);
-      const edge = Math.max(outsideX, outsideZ);
-      if (edge > 0) {
-        const dune =
-          Math.sin(x * 0.055 + z * 0.03) * 3.8 +
-          Math.cos(z * 0.045 - x * 0.025) * 2.6 +
-          Math.sin(x * 0.14) * 0.9;
-        const ramp = Math.min(1, edge / 18);
-        posAttr.setY(i, -0.35 + ramp * (2.6 + dune));
-      } else {
-        posAttr.setY(i, -0.35);
-      }
-    }
-    desertGeo.computeVertexNormals();
-    const desert = new THREE.Mesh(desertGeo, blackSandMat);
-    desert.receiveShadow = true;
-    scene.add(desert);
+    const marbleStatueTex = textureLoader.load('./gallery/carrara-marble.jpg');
+    marbleStatueTex.wrapS = THREE.RepeatWrapping;
+    marbleStatueTex.wrapT = THREE.RepeatWrapping;
+    marbleStatueTex.repeat.set(2, 2);
+    marbleStatueTex.colorSpace = THREE.SRGBColorSpace;
 
-    // 2. Interior Polished Carrara Marble Concourse Floor
+    // Architectural PBR Materials
+    const whiteSteel = new THREE.MeshStandardMaterial({
+      color: '#ffffff',
+      roughness: 0.22,
+      metalness: 0.14,
+      envMapIntensity: 1.15,
+    });
+
+    const galleryWall = new THREE.MeshStandardMaterial({
+      color: '#fcfbf8',
+      roughness: 0.62,
+      metalness: 0.03,
+    });
+
+    const marbleStone = new THREE.MeshStandardMaterial({
+      map: marbleStatueTex,
+      color: '#f9f7f3',
+      roughness: 0.22,
+      metalness: 0.08,
+      envMapIntensity: 1.25,
+    });
+
+    const obsidian = new THREE.MeshStandardMaterial({
+      color: '#101010',
+      roughness: 0.14,
+      metalness: 0.72,
+      envMapIntensity: 1.5,
+    });
+
+    const architecturalGlass = new THREE.MeshPhysicalMaterial({
+      color: '#fff9ef',
+      transparent: true,
+      opacity: 0.18,
+      roughness: 0.06,
+      metalness: 0.1,
+      reflectivity: 0.9,
+    });
+
+    // 3. Polished Carrara Marble Concourse Floor
     const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(34, 84),
+      new THREE.PlaneGeometry(34, 86),
       new THREE.MeshStandardMaterial({
-        map: createMarbleFloorTexture(),
-        roughness: 0.18,
-        metalness: 0.1,
+        map: marbleFloorTex,
+        roughness: 0.14,
+        metalness: 0.14,
+        envMapIntensity: 1.35,
       })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // 3. Westfield WTC Oculus Ribbed White Cathedral Vault
-    const ribCount = 28;
-    const hallHalf = 38;
+    // Subtle Dark Marble Perimeter Trim Band
+    [-16.6, 16.6].forEach((x) => {
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 86), whiteSteel);
+      curb.position.set(x, 0.11, 0);
+      curb.receiveShadow = true;
+      scene.add(curb);
+    });
+
+    // 4. Westfield WTC Oculus Ribbed White Cathedral Vault + Mezzanine Balconies
+    const ribCount = 30;
+    const hallHalf = 40;
     for (let i = 0; i < ribCount; i++) {
       const t = i / (ribCount - 1);
       const z = -hallHalf + t * hallHalf * 2;
       const eFactor = Math.sqrt(Math.max(0.2, 1 - Math.pow((t - 0.5) * 1.8, 2)));
-      const span = 16.5 * eFactor;
-      const apex = 20.0 * (0.7 + 0.3 * eFactor);
+      const span = 16.6 * eFactor;
+      const apex = 20.4 * (0.7 + 0.3 * eFactor);
 
       [-1, 1].forEach((side) => {
         const curve = new THREE.CatmullRomCurve3([
@@ -259,16 +228,43 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
           new THREE.Vector3(side * (span * 0.68), apex * 0.78, z),
           new THREE.Vector3(side * 1.5, apex, z),
         ]);
-        const rib = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.28, 8, false), whiteSteel);
+        const rib = new THREE.Mesh(new THREE.TubeGeometry(curve, 22, 0.28, 10, false), whiteSteel);
         rib.castShadow = true;
+        rib.receiveShadow = true;
         scene.add(rib);
       });
     }
 
+    // Skylight Spine Beams + Translucent Glass Skylight Strip
     [-1.5, 1.5].forEach((x) => {
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, hallHalf * 2), whiteSteel);
-      beam.position.set(x, 19.9, 0);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.55, hallHalf * 2), whiteSteel);
+      beam.position.set(x, 20.3, 0);
       scene.add(beam);
+    });
+
+    const skylightGlass = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.0, hallHalf * 2),
+      architecturalGlass
+    );
+    skylightGlass.rotation.x = Math.PI / 2;
+    skylightGlass.position.set(0, 20.45, 0);
+    scene.add(skylightGlass);
+
+    // Elevated Westfield WTC Mezzanine Concourses with Glass Balustrades
+    [-1, 1].forEach((side) => {
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.42, 58), whiteSteel);
+      deck.position.set(side * 14.0, 6.6, 0);
+      deck.castShadow = true;
+      deck.receiveShadow = true;
+      scene.add(deck);
+
+      const glassRail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.15, 58), architecturalGlass);
+      glassRail.position.set(side * 12.2, 7.35, 0);
+      scene.add(glassRail);
+
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 58), whiteSteel);
+      topRail.position.set(side * 12.2, 7.95, 0);
+      scene.add(topRail);
     });
 
     // Clickable Artwork Registry
@@ -281,15 +277,13 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
       interactiveObjects.push(obj);
     };
 
-    // 4. Side Gallery Walls Mounted with User's Real SŌL Studio PNGs
-    const textureLoader = new THREE.TextureLoader();
-    textureLoader.setCrossOrigin('');
-
+    // 5. Floating Gallery Walls Mounted with Crisp Rebuilt SŌL Squiggle Artworks
     const addWall = (artworkId: string, title: string, url: string, x: number, z: number, rotY: number) => {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.rotation.y = rotY;
-      const w = new THREE.Mesh(new THREE.BoxGeometry(6.8, 5.8, 0.4), galleryWall);
+
+      const w = new THREE.Mesh(new THREE.BoxGeometry(6.8, 5.8, 0.42), galleryWall);
       w.position.y = 2.9;
       w.castShadow = true;
       w.receiveShadow = true;
@@ -302,7 +296,7 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
 
       const back = new THREE.Mesh(
         new THREE.PlaneGeometry(3.4, 4.3),
-        new THREE.MeshStandardMaterial({ color: '#ffffff' })
+        new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 })
       );
       back.position.set(0, 3.1, 0.32);
       g.add(back);
@@ -311,29 +305,33 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
       tex.colorSpace = THREE.SRGBColorSpace;
       const art = new THREE.Mesh(
         new THREE.PlaneGeometry(3.4, 4.3),
-        new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.45 })
+        new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.42 })
       );
       art.position.set(0, 3.1, 0.33);
       g.add(art);
+
+      const gallerySpot = new THREE.PointLight('#fff4e0', 5.5, 9, 1.8);
+      gallerySpot.position.set(0, 5.4, 2.0);
+      g.add(gallerySpot);
 
       scene.add(g);
       registerInteractive(g, artworkId, title);
     };
 
-    addWall('wall-eclipse', 'SŌL Archive Study — BR01', './art/bkaf_br01.png', -13.2, 12, Math.PI / 2);
-    addWall('wall-monolith', 'SŌL Archive Study — CA01', './art/bkaf_ca01.png', 13.2, 12, -Math.PI / 2);
-    addWall('wall-absence', 'SŌL Archive Study — CN01', './art/bkaf_cn01.png', -13.2, -10, Math.PI / 2);
-    addWall('atrium-overview', 'SŌL Archive Study — N01', './art/bkaf_n01.png', 13.2, -10, -Math.PI / 2);
+    addWall('wall-eclipse', 'SŌL One-Line Study — BR01', './monograph/assets/art_squiggle/bkaf_br01_sol.png', -13.0, 12, Math.PI / 2);
+    addWall('wall-monolith', 'SŌL One-Line Study — CA01', './monograph/assets/art_squiggle/bkaf_ca01_sol.png', 13.0, 12, -Math.PI / 2);
+    addWall('wall-absence', 'SŌL One-Line Study — CN01', './monograph/assets/art_squiggle/bkaf_cn01_sol.png', -13.0, -10, Math.PI / 2);
+    addWall('atrium-overview', 'SŌL One-Line Study — N01', './monograph/assets/art_squiggle/bkaf_n01_sol.png', 13.0, -10, -Math.PI / 2);
 
-    // 5. Flanking Obsidian Plinth Sculptures
+    // 6. Flanking Obsidian Plinth Sculptures on Carrara Marble Plinths
     const coronaGroup = new THREE.Group();
     coronaGroup.position.set(-6.8, 0, 4);
-    const pedL = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 2.2), whiteSteel);
+    const pedL = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 2.2), marbleStone);
     pedL.position.y = 0.5;
     pedL.castShadow = true;
     pedL.receiveShadow = true;
     coronaGroup.add(pedL);
-    const torusObj = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.14, 16, 48), obsidian);
+    const torusObj = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.14, 18, 56), obsidian);
     torusObj.position.y = 2.15;
     torusObj.castShadow = true;
     coronaGroup.add(torusObj);
@@ -342,7 +340,7 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
 
     const absenceGroup = new THREE.Group();
     absenceGroup.position.set(6.8, 0, 4);
-    const pedR = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 2.2), whiteSteel);
+    const pedR = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 2.2), marbleStone);
     pedR.position.y = 0.5;
     pedR.castShadow = true;
     pedR.receiveShadow = true;
@@ -354,14 +352,18 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
     scene.add(absenceGroup);
     registerInteractive(absenceGroup, 'sculpture-absence', 'Absence Ribbon Torus');
 
-    // 6. USER'S EXACT HELICAL ETCHED BEARBRICK STATUE IN WHITE CARRARA MARBLE STONE
+    // 7. USER'S EXACT HELICAL ETCHED BEARBRICK STATUE IN VEINED CARRARA MARBLE STONE
     const bearbrickGroup = new THREE.Group();
     bearbrickGroup.position.set(0, 0, -18);
-    const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.1, 4.6), whiteSteel);
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.1, 4.6), marbleStone);
     plinth.position.y = 0.55;
     plinth.castShadow = true;
     plinth.receiveShadow = true;
     bearbrickGroup.add(plinth);
+
+    const statueKeyLight = new THREE.PointLight('#ffe8c4', 12, 18, 1.5);
+    statueKeyLight.position.set(3.5, 9.5, 4.5);
+    bearbrickGroup.add(statueKeyLight);
     scene.add(bearbrickGroup);
 
     let disposed = false;
@@ -548,6 +550,9 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('resize', onResize);
+      envTex.dispose();
+      marbleFloorTex.dispose();
+      marbleStatueTex.dispose();
       pmrem.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -559,13 +564,11 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
   return (
     <section className="sol-oculus-shell" aria-label="SŌL Oculus Interactive Art Gallery">
       {freeRoam ? (
-        /* True 360° Interactive Free-Roam Golden Hour Pavilion */
         <div ref={mountRef} className="sol-oculus-canvas" />
       ) : (
-        /* PixRenderer Cinematic Golden-Hour Auto Tour */
         <video
           ref={videoRef}
-          src="./gallery/oculus-photoreal.mp4"
+          src="./gallery/oculus-photoreal-v3.mp4"
           autoPlay
           loop
           muted
@@ -638,7 +641,7 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
           >
             {freeRoam
               ? 'WASD / SCROLL TO WALK · DRAG TO LOOK 360° · CLICK ART TO INSPECT'
-              : 'CINEMATIC GOLDEN HOUR RENDER · CLICK FREE ROAM TO WALK'}
+              : 'PIXRENDERER GOLDEN HOUR TOUR · CLICK FREE ROAM TO WALK'}
           </span>
         </div>
       </div>
@@ -788,13 +791,13 @@ export const OculusGallery: React.FC<OculusGalleryProps> = ({ onBackToLookbook }
                   aspectRatio: '16 / 10',
                   overflow: 'hidden',
                   border: '1px solid var(--hairline)',
-                  background: 'var(--bg-surface)',
+                  background: '#ffffff',
                 }}
               >
                 <img
                   src={activeArtwork.image}
                   alt={activeArtwork.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 />
               </div>
             )}
