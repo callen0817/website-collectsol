@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sōl — IN THE ABSENCE OF (Print Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/lookbook.css" />
+  <style>
+    body { background: #ffffff; }
+    .print-book { display: block !important; width: 11in; margin: 0 auto; }
+    .print-book .page-frame {
+      width: 11in;
+      height: 6.1875in;
+      aspect-ratio: auto;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .print-book .page-frame:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="lookbook-config" data-manifest="data/lookbook-manifest.json" data-asset-base=""></div>
+  <main id="print-book" class="print-book"></main>
+  <script src="js/lookbook.js"></script>
+</body>
+</html>
