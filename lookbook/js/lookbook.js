@@ -114,7 +114,8 @@
       case "diptych":
       case "triptych":
       case "quad":
-      case "archive": {
+      case "archive":
+      case "archive-10": {
         (pageData.images || []).forEach((src) => {
           const slot = document.createElement("div");
           slot.className = "art-slot";

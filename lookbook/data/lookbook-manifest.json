@@ -1,8 +1,8 @@
 {
   "title": "sōl — IN THE ABSENCE OF",
-  "edition": "LOOKBOOK 01 · PHASE 2",
-  "totalPages": 38,
-  "centerPage": 19,
+  "edition": "LOOKBOOK 01 · COMPLETE 102-WORK EDITION",
+  "totalPages": 50,
+  "centerPage": 25,
   "aspectRatio": "16:9",
   "printDimensionsInches": {
     "width": 11,
@@ -38,8 +38,8 @@
       "page": 2,
       "type": "endpaper",
       "section": "FRONT",
-      "title": "sōl Endpaper",
-      "image": "assets/brand/endpaper.png",
+      "title": "sōl Endpaper — Pearl & Gold Cuban Chains",
+      "image": "assets/brand/endpaper_front.jpg",
       "phase2": {
         "medium": "Endpaper",
         "treatment": "Full-bleed diagonal sōl monogram on #E8E8E8 stock"
@@ -295,6 +295,132 @@
     },
     {
       "page": 17,
+      "type": "render",
+      "section": "S → Ō",
+      "movement": "SILHOUETTE & SYMBOL",
+      "caption": "sovereign.",
+      "ref": "SOL-045",
+      "image": "assets/renders/exp_a1_sovereign_lobby.jpg",
+      "sourceImages": [
+        "assets/art_crisp/Untitled 74.png"
+      ],
+      "phase2": {
+        "medium": "3D Sculpture — Indoor Lobby",
+        "scale": "5.1 ft",
+        "finish": "Original-color mirror chrome",
+        "setting": "White architectural lobby"
+      }
+    },
+    {
+      "page": 18,
+      "type": "render",
+      "section": "S → Ō",
+      "movement": "SOLITUDE & STANCE",
+      "caption": "quiet icons.",
+      "ref": "SOL-046 — 049",
+      "image": "assets/renders/exp_a2_quiet_gallery.jpg",
+      "sourceImages": [
+        "assets/art_crisp/Untitled 3.png",
+        "assets/art_crisp/Untitled 5.png",
+        "assets/art_crisp/Untitled 6.png",
+        "assets/art_crisp/Untitled 14.png"
+      ],
+      "phase2": {
+        "medium": "White Gallery Installation",
+        "scale": "4 × 32×38 in",
+        "finish": "Crisp stretched canvases, bottom-justified",
+        "setting": "White cube gallery"
+      }
+    },
+    {
+      "page": 19,
+      "type": "render",
+      "section": "S → Ō",
+      "movement": "SOLITUDE & STANCE",
+      "caption": "posture.",
+      "ref": "SOL-050 — 052",
+      "image": "assets/renders/exp_a3_posture_home.jpg",
+      "sourceImages": [
+        "assets/art_crisp/Untitled 39.png",
+        "assets/art_crisp/Untitled 40.png",
+        "assets/art_crisp/Untitled 41.png"
+      ],
+      "phase2": {
+        "medium": "Home Interior",
+        "scale": "3 × 30×38 in",
+        "finish": "Light-maple framed prints, bottom-justified",
+        "setting": "Minimalist collector residence"
+      }
+    },
+    {
+      "page": 20,
+      "type": "render",
+      "section": "S → Ō",
+      "movement": "SIGNAL & SIGNATURE",
+      "caption": "relics.",
+      "ref": "SOL-053 — 055",
+      "image": "assets/renders/exp_a4_relics_shelf.jpg",
+      "sourceImages": [
+        "assets/art_crisp/Untitled 26.png",
+        "assets/art_crisp/Untitled 62.png",
+        "assets/art_crisp/Untitled 63.png"
+      ],
+      "phase2": {
+        "medium": "3D Sculptural Shelf Trio",
+        "scale": "12 in",
+        "finish": "Original-color mirror chrome & satin-matte",
+        "setting": "Travertine architectural shelf"
+      }
+    },
+    {
+      "page": 21,
+      "type": "render",
+      "section": "S → Ō",
+      "movement": "SIGNAL & SIGNATURE",
+      "caption": "kinetic.",
+      "ref": "SOL-056 — 058",
+      "image": "assets/renders/exp_a5_kinetic_wall.jpg",
+      "sourceImages": [
+        "assets/art_crisp/Untitled 08.png",
+        "assets/art_crisp/Untitled 09.png",
+        "assets/art_crisp/Untitled 12.png"
+      ],
+      "phase2": {
+        "medium": "Canvas on Blank White Wall",
+        "scale": "3 × 35×36 in",
+        "finish": "Crisp stretched canvases, bottom-justified",
+        "setting": "Matte white gallery plaster wall"
+      }
+    },
+    {
+      "page": 22,
+      "type": "archive",
+      "section": "S → Ō",
+      "movement": "SIGNAL & SIGNATURE",
+      "caption": "in the absence of form, only gesture.",
+      "ref": "ARCHIVE I · 12 WORKS",
+      "images": [
+        "assets/art_crisp/Untitled 22.png",
+        "assets/art_crisp/Untitled 23.png",
+        "assets/art_crisp/Untitled 27.png",
+        "assets/art_crisp/Untitled 28.png",
+        "assets/art_crisp/Untitled 31.png",
+        "assets/art_crisp/Untitled 33.png",
+        "assets/art_crisp/Untitled 34.png",
+        "assets/art_crisp/Untitled 45.png",
+        "assets/art_crisp/Untitled 51.png",
+        "assets/art_crisp/Untitled 58.png",
+        "assets/art_crisp/Untitled 59.png",
+        "assets/art_crisp/TMNT 003.png"
+      ],
+      "phase2": {
+        "medium": "Archive Index I",
+        "scale": "12-plate contact sheet",
+        "finish": "Rebuilt sol_squiggle.py linework, bottom-justified"
+      }
+    },
+    {
+      "page": 23,
       "type": "mark",
       "section": "S → Ō",
       "movement": "SIGNAL & SIGNATURE",
@@ -310,7 +436,7 @@
       }
     },
     {
-      "page": 18,
+      "page": 24,
       "type": "editorial_full",
       "section": "CENTER",
       "title": "Black Sand & Slides",
@@ -322,7 +448,7 @@
       }
     },
     {
-      "page": 19,
+      "page": 25,
       "type": "chapter",
       "section": "Ō — CENTER",
       "letterKey": "o",
@@ -334,7 +460,7 @@
       }
     },
     {
-      "page": 20,
+      "page": 26,
       "type": "chapter_verso",
       "section": "Ō — CENTER REVERSE",
       "letterKey": "o",
@@ -346,7 +472,7 @@
       }
     },
     {
-      "page": 21,
+      "page": 27,
       "type": "editorial_full",
       "section": "CENTER",
       "title": "Winter Oasis",
@@ -358,7 +484,7 @@
       }
     },
     {
-      "page": 22,
+      "page": 28,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
@@ -376,7 +502,7 @@
       }
     },
     {
-      "page": 23,
+      "page": 29,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
@@ -395,7 +521,7 @@
       }
     },
     {
-      "page": 24,
+      "page": 30,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
@@ -413,7 +539,7 @@
       }
     },
     {
-      "page": 25,
+      "page": 31,
       "type": "render",
       "section": "Ō → L",
       "movement": "ORIGIN & MYTH",
@@ -433,7 +559,7 @@
       }
     },
     {
-      "page": 26,
+      "page": 32,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
@@ -451,7 +577,7 @@
       }
     },
     {
-      "page": 27,
+      "page": 33,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
@@ -471,7 +597,7 @@
       }
     },
     {
-      "page": 28,
+      "page": 34,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
@@ -491,7 +617,7 @@
       }
     },
     {
-      "page": 29,
+      "page": 35,
       "type": "render",
       "section": "Ō → L",
       "movement": "LINEAGE & NOSTALGIA",
@@ -510,7 +636,7 @@
       }
     },
     {
-      "page": 30,
+      "page": 36,
       "type": "render",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
@@ -529,7 +655,7 @@
       }
     },
     {
-      "page": 31,
+      "page": 37,
       "type": "render",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
@@ -549,7 +675,7 @@
       }
     },
     {
-      "page": 32,
+      "page": 38,
       "type": "render",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
@@ -567,7 +693,127 @@
       }
     },
     {
-      "page": 33,
+      "page": 39,
+      "type": "render",
+      "section": "Ō → L",
+      "movement": "LINEAGE & NOSTALGIA",
+      "caption": "crown.",
+      "ref": "SOL-059",
+      "image": "assets/renders/exp_b1_crown_plinth.jpg",
+      "sourceImages": [
+        "assets/art_crisp/bkaf_br08.png"
+      ],
+      "phase2": {
+        "medium": "3D Sculpture — Museum Plinth",
+        "scale": "30 in",
+        "finish": "Original-color satin-matte coil sculpture",
+        "setting": "White gallery pedestal"
+      }
+    },
+    {
+      "page": 40,
+      "type": "render",
+      "section": "Ō → L",
+      "movement": "LINEAGE & NOSTALGIA",
+      "caption": "signal & static.",
+      "ref": "SOL-060 — 062",
+      "image": "assets/renders/exp_b2_signal_gallery.jpg",
+      "sourceImages": [
+        "assets/art_crisp/bkaf_ca01.png",
+        "assets/art_crisp/bkaf_ca02.png",
+        "assets/art_crisp/bkaf_ca03.png"
+      ],
+      "phase2": {
+        "medium": "White Gallery Installation",
+        "scale": "3 × 36×36 in",
+        "finish": "Crisp stretched canvases, bottom-justified",
+        "setting": "White cube gallery"
+      }
+    },
+    {
+      "page": 41,
+      "type": "render",
+      "section": "Ō → L",
+      "movement": "LINEAGE & NOSTALGIA",
+      "caption": "ensemble.",
+      "ref": "SOL-063 — 064",
+      "image": "assets/renders/exp_b3_ensemble_home.jpg",
+      "sourceImages": [
+        "assets/art_crisp/bkaf_cn02.png",
+        "assets/art_crisp/bkaf_cn06.png"
+      ],
+      "phase2": {
+        "medium": "Home Interior",
+        "scale": "2 × 38×38 in",
+        "finish": "Framed crisp prints, bottom-justified",
+        "setting": "Minimalist residential salon"
+      }
+    },
+    {
+      "page": 42,
+      "type": "render",
+      "section": "Ō → L",
+      "movement": "LINEAGE & NOSTALGIA",
+      "caption": "companions.",
+      "ref": "SOL-065 — 067",
+      "image": "assets/renders/exp_b4_companions_wall.jpg",
+      "sourceImages": [
+        "assets/art_crisp/bkaf_n05.png",
+        "assets/art_crisp/bkaf_n07.png",
+        "assets/art_crisp/bkaf_n08.png"
+      ],
+      "phase2": {
+        "medium": "Canvas on Blank White Wall",
+        "scale": "3 × 35×35 in",
+        "finish": "Crisp stretched canvases, bottom-justified",
+        "setting": "Blank white wall"
+      }
+    },
+    {
+      "page": 43,
+      "type": "render",
+      "section": "Ō → L",
+      "movement": "LEGACY & ARCHIVE",
+      "caption": "spark.",
+      "ref": "SOL-068",
+      "image": "assets/renders/exp_b5_spark_lobby.jpg",
+      "sourceImages": [
+        "assets/art_crisp/bkaf_p01.png"
+      ],
+      "phase2": {
+        "medium": "3D Sculpture — Indoor Lobby",
+        "scale": "4.8 ft",
+        "finish": "Original-color obsidian mirror chrome",
+        "setting": "White limestone lobby"
+      }
+    },
+    {
+      "page": 44,
+      "type": "archive-10",
+      "section": "Ō → L",
+      "movement": "LEGACY & ARCHIVE",
+      "caption": "in the absence of time, memory holds.",
+      "ref": "ARCHIVE II · 10 WORKS",
+      "images": [
+        "assets/art_crisp/bkaf_br01.png",
+        "assets/art_crisp/bkaf_br02.png",
+        "assets/art_crisp/bkaf_br03.png",
+        "assets/art_crisp/bkaf_br05.png",
+        "assets/art_crisp/bkaf_br06.png",
+        "assets/art_crisp/bkaf_br07.png",
+        "assets/art_crisp/bkaf_p02.png",
+        "assets/art_crisp/bkaf_p03.png",
+        "assets/art_crisp/bkaf_p05.png",
+        "assets/art_crisp/bkaf_p06.png"
+      ],
+      "phase2": {
+        "medium": "Archive Index II",
+        "scale": "10-plate contact sheet",
+        "finish": "Rebuilt sol_squiggle.py linework, bottom-justified"
+      }
+    },
+    {
+      "page": 45,
       "type": "archive",
       "section": "Ō → L",
       "movement": "LEGACY & ARCHIVE",
@@ -595,7 +841,7 @@
       }
     },
     {
-      "page": 34,
+      "page": 46,
       "type": "chapter",
       "section": "L",
       "letterKey": "l",
@@ -606,7 +852,7 @@
       }
     },
     {
-      "page": 35,
+      "page": 47,
       "type": "chapter_verso",
       "section": "L — REVERSE",
       "letterKey": "l",
@@ -617,7 +863,7 @@
       }
     },
     {
-      "page": 36,
+      "page": 48,
       "type": "editorial_split",
       "section": "BACK",
       "title": "Four Figures & Black Sand Angel",
@@ -635,18 +881,18 @@
       }
     },
     {
-      "page": 37,
+      "page": 49,
       "type": "endpaper",
       "section": "BACK",
-      "title": "sōl Endpaper",
-      "image": "assets/brand/endpaper.png",
+      "title": "sōl Endpaper — Pearl-Inlaid Gold Chain",
+      "image": "assets/brand/endpaper_back.jpg",
       "phase2": {
         "medium": "Endpaper",
         "treatment": "Full-bleed diagonal sōl monogram on #E8E8E8 stock"
       }
     },
     {
-      "page": 38,
+      "page": 50,
       "type": "backcover",
       "section": "BACK",
       "title": "IN THE ABSENCE OF (Mirrored)",
